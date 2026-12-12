@@ -1,12 +1,10 @@
 ---
 import Base from '../layouts/Base.astro'
 import PostList from '../components/PostList.astro'
-import { BIO, NOW, EXPERIENCE, PROJECTS, READING } from '../data/site'
+import { BIO, NOW, EXPERIENCE, PROJECTS, READING, GITHUB } from '../data/site'
 import { getPosts } from '../lib/posts'
 
 const posts = (await getPosts()).slice(0, 6)
-const featured = ['AXIS Skills Atlas', 'AXIS launch monitor', 'ringwatch', 'Perpetual Pools']
-const projects = featured.flatMap((name) => PROJECTS.filter((project) => project.name === name))
 const books = READING.filter((item) => item.cover)
 ---
 
@@ -24,6 +22,7 @@ const books = READING.filter((item) => item.cover)
     <div class="bio" data-variant="long" hidden>
       {BIO.long.map((p) => <p set:html={p} />)}
     </div>
+    <p class="intro-link meta"><a href={GITHUB.href}>{GITHUB.label} ↗</a></p>
   </section>
 
   <section class="section">
@@ -54,9 +53,9 @@ const books = READING.filter((item) => item.cover)
   </section>
 
   <section class="section">
-    <h2>Projects <a href="/projects">all projects →</a></h2>
+    <h2>Projects <a href="/projects">by category →</a></h2>
     <ul class="rows">
-      {projects.map((p) => (
+      {PROJECTS.map((p) => (
         <li class="project">
           {p.href ? <a href={p.href}>{p.name}</a> : <span class="name">{p.name}</span>}
           <p class="desc">{p.desc}</p>
@@ -117,6 +116,7 @@ const books = READING.filter((item) => item.cover)
     text-underline-offset: 6px;
   }
   .bio { font-size: 1.125rem; line-height: 1.65; }
+  .intro-link { margin-top: 16px; }
   .project { padding: 11px 0; }
   .books { display: flex; gap: 16px; list-style: none; padding: 0; }
   .books li { flex: 1; max-width: 120px; min-width: 0; }
