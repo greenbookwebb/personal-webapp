@@ -4,3 +4,10 @@ dist
 .vercel
 .DS_Store
 .env*
+*.log
+*.local
+.idea
+.vscode/*
+
+# Design source (kept local — not needed to build/deploy)
+personal.pen
