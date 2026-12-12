@@ -62,7 +62,7 @@ export type ReadingItem = {
 
 export const READING: ReadingItem[] = [
   { title: 'Fiesta: The Sun Also Rises', author: 'Ernest Hemingway', href: 'https://www.goodreads.com/book/show/602925.Fiesta', cover: '/books/fiesta.jpg' },
-  { title: 'Homage to Catalonia', author: 'George Orwell', href: 'https://www.goodreads.com/book/show/526517.Homage_to_Catalonia', cover: '/books/homage-to-catalonia.jpg' },
+  { title: 'The Road to Wigan Pier', author: 'George Orwell', href: 'https://www.goodreads.com/book/show/30553.The_Road_to_Wigan_Pier', cover: '/books/road-to-wigan-pier.jpg' },
   { title: 'Pachinko', author: 'Min Jin Lee', href: 'https://www.goodreads.com/book/show/34051011-pachinko', cover: '/books/pachinko.jpg' },
 ]
 
