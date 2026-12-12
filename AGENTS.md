@@ -20,8 +20,8 @@ Astro 7 static site, deployed on Vercel via GitHub integration
 - Modelled on **leerob.com**, with "a bit more stuff" on the homepage.
   Secondary reference: julia-chen.earth (year-grouped writing list, hand-drawn
   labels like "start here", personal photo/books, reading list).
-- White page, single ~640px column, serif body (Iowan Old Style → Palatino → Georgia),
-  small grey sans for metadata/dates, grey underlined links, hairline row dividers,
+- White page, single ~640px column, system sans body and Jost headings,
+  small grey text for metadata/dates, grey underlined links, hairline row dividers,
   one accent colour (orange) used only for post labels. Auto dark mode.
 - No cards, no coloured tags, no scroll animations.
 - CV content stays short (one line per role); the full CV is the PDF.
@@ -53,6 +53,7 @@ npm run build   # must pass before pushing
 
 ## Open TODOs
 
+- Add a homepage photo if Lachlan supplies a replacement.
 - Add more side projects when Lachlan has reviewed his list.
 - Add AXIS writing and additional reading only after Lachlan confirms the entries.
 - Open a PR from `feat/astro-redesign` to `main` once Lachlan approves the preview. Squash-merge it.

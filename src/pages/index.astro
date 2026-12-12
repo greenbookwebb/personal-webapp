@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
 import PostList from '../components/PostList.astro'
-import { BIO, NOW, EXPERIENCE, PROJECTS, READING, PORTRAIT } from '../data/site'
+import { BIO, NOW, EXPERIENCE, PROJECTS, READING } from '../data/site'
 import { getPosts } from '../lib/posts'
 
 const posts = (await getPosts()).slice(0, 6)
@@ -24,7 +24,6 @@ const books = READING.filter((item) => item.cover)
     <div class="bio" data-variant="long" hidden>
       {BIO.long.map((p) => <p set:html={p} />)}
     </div>
-    <img class="portrait" src={PORTRAIT.src} alt={PORTRAIT.alt} width="381" height="560" />
   </section>
 
   <section class="section">
@@ -117,8 +116,7 @@ const books = READING.filter((item) => item.cover)
     text-decoration: underline;
     text-underline-offset: 6px;
   }
-  .bio { font-size: 20px; line-height: 1.6; }
-  .portrait { width: 230px; margin-top: 24px; }
+  .bio { font-size: 1.125rem; line-height: 1.65; }
   .project { padding: 11px 0; }
   .books { display: flex; gap: 16px; list-style: none; padding: 0; }
   .books li { flex: 1; max-width: 120px; min-width: 0; }
@@ -126,7 +124,4 @@ const books = READING.filter((item) => item.cover)
   .books img { width: 100%; aspect-ratio: 2 / 3; object-fit: contain; object-position: left bottom; margin-bottom: 8px; }
   .name { font-weight: 500; }
   .desc { color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 2px; }
-  @media (max-width: 560px) {
-    .bio { font-size: 18px; }
-  }
 </style>

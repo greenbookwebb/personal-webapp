@@ -51,8 +51,6 @@ export const PROJECTS: Project[] = [
   { name: 'Terminal website', desc: 'An older version of this site you navigate with shell commands.', href: 'https://lachlan-webb.vercel.app', year: '2022', kind: 'side' },
 ]
 
-export const PORTRAIT = { src: '/portrait.jpg', alt: 'Lachlan Webb' }
-
 export type ReadingItem = {
   title: string
   author: string
