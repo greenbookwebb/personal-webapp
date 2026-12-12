@@ -1,5 +1,5 @@
 ---
-import { monthYear, type Post } from '../lib/posts'
+import { postUrl, postHost, monthYear, type Post } from '../lib/posts'
 interface Props { posts: Post[] }
 const { posts } = Astro.props
 ---
@@ -7,12 +7,12 @@ const { posts } = Astro.props
 <ul class="rows">
   {posts.map((p) => (
     <li>
-      <a class="row" href={`/writing/${p.id}/`}>
+      <a class="row" href={postUrl(p)}>
         <span class="row__title">
           {p.data.title}
           {p.data.note && <span class="note">{p.data.note}</span>}
         </span>
-        <span class="meta">{monthYear(p.data.date)}</span>
+        <span class="meta">{p.data.external ? postHost(p.data.external) : monthYear(p.data.date)}</span>
       </a>
     </li>
   ))}

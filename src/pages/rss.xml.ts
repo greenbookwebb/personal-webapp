@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss'
 import type { APIContext } from 'astro'
-import { getPosts } from '../lib/posts'
+import { getPosts, postUrl } from '../lib/posts'
 import { SITE } from '../data/site'
 
 export async function GET(context: APIContext) {
@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
       title: p.data.title,
       description: p.data.description,
       pubDate: p.data.date,
-      link: `/writing/${p.id}/`,
+      link: postUrl(p),
     })),
   })
 }

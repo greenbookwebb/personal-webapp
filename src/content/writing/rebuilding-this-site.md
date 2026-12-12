@@ -30,5 +30,3 @@ Start writing here.
 ## What I'll write about
 
 Product management for technical products, DeFi mechanics, credentials and identity, and what it's like building things with coding agents. Mostly short.
-
-> _Placeholder — rewrite this post in your own words before publishing._

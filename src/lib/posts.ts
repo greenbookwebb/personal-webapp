@@ -7,6 +7,10 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 }
 
+export const postUrl = (post: Post) => post.data.external ?? `/writing/${post.id}/`
+
+export const postHost = (url: string) => `↗ ${new URL(url).hostname.replace(/^www\./, '')}`
+
 export const monthYear = (d: Date) =>
   d.toLocaleDateString('en-AU', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 

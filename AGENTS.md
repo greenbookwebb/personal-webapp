@@ -51,17 +51,11 @@ npm run dev     # http://localhost:4321
 npm run build   # must pass before pushing
 ```
 
-## Open TODOs (placeholders still in the site)
+## Open TODOs
 
-1. Reading list in `site.ts` is **placeholder** (made-up picks) — replace with Lachlan's real reading.
-2. Starter post `src/content/writing/rebuilding-this-site.md` is placeholder copy — rewrite or delete.
-3. Long bio has `[add a personal line here]`.
-4. LinkedIn link in `ELSEWHERE` has no handle.
-5. Side projects: only Thrasher and the old terminal site are listed. Ask which others to add
-   (candidates in ~/code/personal: axis, ringwatch, pay-check, fitness-tracker-app, hermes).
-6. Not built yet: personal section (photo and/or favourite books/running, julia-chen style),
-   "cited in" links from reading items back to posts, a new OG image matching the new design.
-7. Open a PR from `feat/astro-redesign` → `main` once Lachlan approves the preview.
+- Add more side projects when Lachlan has reviewed his list.
+- Add AXIS writing and additional reading only after Lachlan confirms the entries.
+- Open a PR from `feat/astro-redesign` to `main` once Lachlan approves the preview. Squash-merge it.
 
 ## Conventions
 

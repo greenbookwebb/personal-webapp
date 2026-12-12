@@ -9,6 +9,7 @@ const writing = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     note: z.string().optional(), // small hand-written label, e.g. "start here"
+    external: z.url({ protocol: /^https?$/ }).optional(),
     draft: z.boolean().default(false),
   }),
 })

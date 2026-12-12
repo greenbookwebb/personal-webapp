@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro'
 import PostList from '../components/PostList.astro'
-import { BIO, NOW, EXPERIENCE, PROJECTS, READING } from '../data/site'
+import { BIO, NOW, EXPERIENCE, PROJECTS, READING, PORTRAIT } from '../data/site'
 import { getPosts } from '../lib/posts'
 
 const posts = (await getPosts()).slice(0, 6)
-const projects = PROJECTS.slice(0, 4)
+const featured = ['AXIS Skills Atlas', 'AXIS launch monitor', 'ringwatch', 'Perpetual Pools']
+const projects = featured.flatMap((name) => PROJECTS.filter((project) => project.name === name))
+const books = READING.filter((item) => item.cover)
 ---
 
 <Base>
@@ -22,6 +24,7 @@ const projects = PROJECTS.slice(0, 4)
     <div class="bio" data-variant="long" hidden>
       {BIO.long.map((p) => <p set:html={p} />)}
     </div>
+    <img class="portrait" src={PORTRAIT.src} alt={PORTRAIT.alt} width="381" height="560" />
   </section>
 
   <section class="section">
@@ -53,21 +56,26 @@ const projects = PROJECTS.slice(0, 4)
 
   <section class="section">
     <h2>Projects <a href="/projects">all projects →</a></h2>
-    <div class="grid">
+    <ul class="rows">
       {projects.map((p) => (
-        <div>
+        <li class="project">
           {p.href ? <a href={p.href}>{p.name}</a> : <span class="name">{p.name}</span>}
           <p class="desc">{p.desc}</p>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 
   <section class="section">
-    <h2>Reading <a href="/reading">more →</a></h2>
-    <ul class="bullets">
-      {READING.slice(0, 4).map((r) => (
-        <li><a href={r.href}>{r.title}</a> <span class="meta">{r.author}</span></li>
+    <h2>Bookshelf <a href="/reading">more →</a></h2>
+    <ul class="books">
+      {books.map((book) => (
+        <li>
+          <a href={book.href}>
+            <img src={book.cover} alt="" width="120" height="180" loading="lazy" />
+            <span>{book.title}</span>
+          </a>
+        </li>
       ))}
     </ul>
   </section>
@@ -110,11 +118,15 @@ const projects = PROJECTS.slice(0, 4)
     text-underline-offset: 6px;
   }
   .bio { font-size: 20px; line-height: 1.6; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
+  .portrait { width: 230px; margin-top: 24px; }
+  .project { padding: 11px 0; }
+  .books { display: flex; gap: 16px; list-style: none; padding: 0; }
+  .books li { flex: 1; max-width: 120px; min-width: 0; }
+  .books a { display: block; font-size: 15px; line-height: 1.35; }
+  .books img { width: 100%; aspect-ratio: 2 / 3; object-fit: contain; object-position: left bottom; margin-bottom: 8px; }
   .name { font-weight: 500; }
   .desc { color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 2px; }
   @media (max-width: 560px) {
-    .grid { grid-template-columns: 1fr; }
     .bio { font-size: 18px; }
   }
 </style>

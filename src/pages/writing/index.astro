@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { getPosts, dayMonth } from '../../lib/posts'
+import { getPosts, dayMonth, postUrl, postHost } from '../../lib/posts'
 
 const posts = await getPosts()
 const byYear = Object.entries(
@@ -22,7 +22,7 @@ const byYear = Object.entries(
       <ul class="rows">
         {list.map((p) => (
           <li>
-            <a class="row" href={`/writing/${p.id}/`}>
+            <a class="row" href={postUrl(p)}>
               <span>
                 <span class="row__title">
                   {p.data.title}
@@ -31,7 +31,7 @@ const byYear = Object.entries(
                 </span>
                 <span class="row__sub">{p.data.description}</span>
               </span>
-              <span class="meta">{dayMonth(p.data.date)}</span>
+              <span class="meta">{p.data.external ? postHost(p.data.external) : dayMonth(p.data.date)}</span>
             </a>
           </li>
         ))}
