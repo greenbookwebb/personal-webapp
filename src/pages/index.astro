@@ -53,9 +53,9 @@ const books = READING.filter((item) => item.cover)
   </section>
 
   <section class="section">
-    <h2>Projects <a href="/projects">by category →</a></h2>
+    <h2>Projects <a href="/projects">all projects →</a></h2>
     <ul class="rows">
-      {PROJECTS.map((p) => (
+      {PROJECTS.slice(0, 5).map((p) => (
         <li class="project">
           {p.href ? <a href={p.href}>{p.name}</a> : <span class="name">{p.name}</span>}
           <p class="desc">{p.desc}</p>

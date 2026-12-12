@@ -42,7 +42,10 @@ export type Project = { name: string; desc: string; href?: string; year: string;
 
 export const PROJECTS: Project[] = [
   { name: 'AXIS Skills Atlas', desc: 'Explore 11,199 robot tasks by skill, robot and scene, with linked demo videos.', href: 'https://axis-skills.up.railway.app/', year: '2026', kind: 'work' },
+  { name: 'Chain infrastructure migration', desc: "Migration planning across rollup vendors, RPCs, indexing, Safe multisig, bridge UX and oracles for Open Campus's chain.", year: '2025', kind: 'work' },
   { name: 'Government-scale credentials', desc: 'OCID, Aadhaar KYC and verifiable credentials for national verification in India.', year: '2025', kind: 'work' },
+  { name: 'OC Hub', desc: 'Student engagement platform for Open Campus: achievements, apps, widgets, onboarding and referral loops.', year: '2024', kind: 'work' },
+  { name: 'AgentFi', desc: 'AI/Web3 DeFi product. Led product and partnerships; oversubscribed mint (~US$200k) and US$2M+ TVL at launch.', year: '2023', kind: 'work' },
   { name: 'Perpetual Pools', desc: 'Leveraged tokens without liquidations. Derivatives, AMMs and tokenomics.', year: '2021', kind: 'work' },
 ]
 
