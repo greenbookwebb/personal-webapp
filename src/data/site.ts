@@ -42,13 +42,8 @@ export type Project = { name: string; desc: string; href?: string; year: string;
 
 export const PROJECTS: Project[] = [
   { name: 'AXIS Skills Atlas', desc: 'Explore 11,199 robot tasks by skill, robot and scene, with linked demo videos.', href: 'https://axis-skills.up.railway.app/', year: '2026', kind: 'work' },
-  { name: 'AXIS launch monitor', desc: 'A dashboard for public market data around the AXIS launch.', year: '2026', kind: 'work' },
-  { name: 'ringwatch', desc: 'Re-ranks Kaito leaderboards by filtering out activity from reply rings and bots.', year: '2026', kind: 'side' },
-  { name: 'Perpetual Pools', desc: 'Leveraged tokens without liquidations. Derivatives, AMMs and tokenomics.', year: '2021', kind: 'work' },
-  { name: 'pay-check', desc: 'Checks that a monthly USDC payment landed while filtering out lookalike tokens and spam transfers.', year: '2026', kind: 'side' },
   { name: 'Government-scale credentials', desc: 'OCID, Aadhaar KYC and verifiable credentials for national verification in India.', year: '2025', kind: 'work' },
-  { name: 'Thrasher', desc: 'Tracks what Triple M is thrashing across the east coast, with an artist leaderboard.', href: 'https://thrasher-khaki.vercel.app', year: '2023', kind: 'side' },
-  { name: 'Terminal website', desc: 'An older version of this site you navigate with shell commands.', href: 'https://lachlan-webb.vercel.app', year: '2022', kind: 'side' },
+  { name: 'Perpetual Pools', desc: 'Leveraged tokens without liquidations. Derivatives, AMMs and tokenomics.', year: '2021', kind: 'work' },
 ]
 
 export type ReadingItem = {

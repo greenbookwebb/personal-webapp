@@ -54,7 +54,7 @@ npm run build   # must pass before pushing
 ## Open TODOs
 
 - Add a homepage photo if Lachlan supplies a replacement.
-- Add more side projects when Lachlan has reviewed his list.
+- Projects: only significant work. Lachlan doesn't want small GitHub repos (ringwatch, pay-check, Thrasher, etc.) listed.
 - Add AXIS writing and additional reading only after Lachlan confirms the entries.
 - Open a PR from `feat/astro-redesign` to `main` once Lachlan approves the preview. Squash-merge it.
 

@@ -5,12 +5,12 @@ import { PROJECTS } from '../data/site'
 const groups = [
   { title: 'Work', items: PROJECTS.filter((p) => p.kind === 'work') },
   { title: 'Side projects', items: PROJECTS.filter((p) => p.kind === 'side') },
-]
+].filter((g) => g.items.length)
 ---
 
-<Base title="Projects" description="Products I’ve led and things I’ve built on the side.">
+<Base title="Projects" description="Products I’ve led and helped build.">
   <h1>Projects</h1>
-  <p class="lede">Products I’ve led at work, and things I’ve built for fun.</p>
+  <p class="lede">Products I’ve led and helped build.</p>
 
   {groups.map((g) => (
     <section class="section">
