@@ -12,11 +12,11 @@ export const SITE = {
 export const BIO = {
   short: [
     'I’m Head of Product at <a href="https://axisrobotics.ai">AXIS Robotics</a>, where I work across product, sales and commercialisation. We turn human demonstrations into training data and skills for robots.',
-    'Before that I led credentials and infrastructure products at Open Campus, ran product at AgentFi, and designed DeFi derivatives at Tracer. I’m as happy in a PRD as in a terminal.',
+    'Before that I led credentials and infrastructure products at <a href="https://www.opencampus.xyz">Open Campus</a>, ran product at AgentFi, and designed DeFi derivatives at <a href="https://tracer.finance">Tracer</a>. I’m as happy in a PRD as in a terminal.',
   ],
   long: [
     'I’m Head of Product at <a href="https://axisrobotics.ai">AXIS Robotics</a>, where I lead product and work on sales and commercialisation for robot training data and skills.',
-    'Previously, I led credential, identity and infrastructure products at Open Campus, including work on tokenising 10M government credentials in India. Before that I ran product and partnerships at AgentFi and co-designed Perpetual Pools at Tracer DAO, which did more than US$700M in volume.',
+    'Previously, I led credential, identity and infrastructure products at <a href="https://www.opencampus.xyz">Open Campus</a>, including work on tokenising 10M government credentials in India. Before that I ran product and partnerships at AgentFi and co-designed <a href="https://tracer.finance">Perpetual Pools at Tracer DAO</a>, which did more than US$700M in volume.',
     'I studied finance and economics at UQ, wrote an honours thesis on ESG and alpha, and taught financial modelling. I like being the PM who can open the codebase: I write Python, prototype in React and Next.js, and pull on-chain data myself when a decision needs it.',
     'Outside work, I like going to the gym, travelling and reading. I’m also learning Mandarin.',
   ],
@@ -29,13 +29,15 @@ export const NOW = [
   'Writing more, mostly about robotics and product.',
 ]
 
-export const EXPERIENCE = [
-  { role: 'Head of Product', org: 'AXIS Robotics', years: 'Sep 2026 — now', note: 'Product, sales and commercialisation for robot training data and skills.' },
-  { role: 'Product Lead / Technical PM', org: 'Open Campus (Animoca Brands)', years: '2024 — Sep 2026', note: 'Credentials, identity and chain infrastructure. 10M credentials tokenised in India.' },
+export type Job = { role: string; org: string; href?: string; years: string; note: string }
+
+export const EXPERIENCE: Job[] = [
+  { role: 'Head of Product', org: 'AXIS Robotics', href: 'https://axisrobotics.ai', years: 'Sep 2026 — now', note: 'Product, sales and commercialisation for robot training data and skills.' },
+  { role: 'Product Lead / Technical PM', org: 'Open Campus (Animoca Brands)', href: 'https://www.opencampus.xyz', years: '2024 — Sep 2026', note: 'Credentials, identity and chain infrastructure. 10M credentials tokenised in India.' },
   { role: 'Head of Product & Partnerships', org: 'AgentFi', years: '2023 — 24', note: 'AI/Web3 DeFi product. Oversubscribed mint, US$2M+ TVL at launch.' },
-  { role: 'Financial Engineering Lead', org: 'Tracer DAO / Mycelium', years: '2020 — 22', note: 'Co-designed Perpetual Pools: US$700M+ in trading volume.' },
-  { role: 'Research Assistant / Casual Academic', org: 'University of Queensland', years: '2019 — 20', note: 'Climate-transition risk research; taught finance and modelling.' },
-  { role: 'Commercial Analyst', org: 'Flight Centre', years: '2016 — 18', note: 'Pricing for online travel, from A$100k to A$1m a day.' },
+  { role: 'Financial Engineering Lead', org: 'Tracer DAO / Mycelium', href: 'https://tracer.finance', years: '2020 — 22', note: 'Co-designed Perpetual Pools: US$700M+ in trading volume.' },
+  { role: 'Research Assistant / Casual Academic', org: 'University of Queensland', href: 'https://www.uq.edu.au', years: '2019 — 20', note: 'Climate-transition risk research; taught finance and modelling.' },
+  { role: 'Commercial Analyst', org: 'Flight Centre', href: 'https://www.flightcentre.com.au', years: '2016 — 18', note: 'Pricing for online travel, from A$100k to A$1m a day.' },
 ]
 
 export type Project = { name: string; desc: string; href?: string; year: string; kind: 'work' | 'side' }
