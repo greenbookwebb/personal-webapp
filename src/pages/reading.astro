@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro'
+import { READING } from '../data/site'
+---
+
+<Base title="Reading" description="Books and pieces I’ve read and liked.">
+  <h1>Reading</h1>
+  <p class="lede">Books and pieces I’ve read and liked.</p>
+  <ul class="rows">
+    {READING.map((r) => (
+      <li class="row">
+        <span>
+          <span class="row__title"><a href={r.href}>{r.title}</a></span>
+          {r.note && <span class="row__sub">{r.note}</span>}
+          {r.citedIn && <span class="row__sub">Cited in <a href={r.citedIn.href}>{r.citedIn.title}</a></span>}
+        </span>
+        <span class="meta">{r.author}</span>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  h1 { font-size: 34px; margin-bottom: 12px; }
+  .lede { color: var(--muted); margin-bottom: 32px; }
+</style>

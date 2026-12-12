@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro'
+import { PROJECTS } from '../data/site'
+
+const groups = [
+  { title: 'Work', items: PROJECTS.filter((p) => p.kind === 'work') },
+  { title: 'Side projects', items: PROJECTS.filter((p) => p.kind === 'side') },
+].filter((g) => g.items.length)
+---
+
+<Base title="Projects" description="Products I’ve led and helped build.">
+  <h1>Projects</h1>
+  <p class="lede">Products I’ve led and helped build.</p>
+
+  {groups.map((g) => (
+    <section class="section">
+      <h2>{g.title}</h2>
+      <ul class="rows">
+        {g.items.map((p) => (
+          <li class="row">
+            <span>
+              <span class="row__title">{p.href ? <a href={p.href}>{p.name}</a> : p.name}</span>
+              <span class="row__sub">{p.desc}</span>
+            </span>
+            <span class="meta">{p.year}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  h1 { font-size: 34px; margin-bottom: 12px; }
+  .lede { color: var(--muted); }
+</style>

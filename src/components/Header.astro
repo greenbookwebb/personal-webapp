@@ -1,0 +1,32 @@
+---
+const links = [
+  { href: '/writing', label: 'writing' },
+  { href: '/projects', label: 'projects' },
+  { href: '/reading', label: 'reading' },
+]
+const path = Astro.url.pathname
+---
+
+<header>
+  <a href="/" class="logo">lachlan webb</a>
+  <nav>
+    {links.map((l) => (
+      <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 40px 0 56px;
+    font-family: var(--sans);
+    font-size: 14px;
+  }
+  a { text-decoration: none; color: var(--muted); }
+  a:hover, a[aria-current='page'] { color: var(--fg); }
+  .logo { color: var(--fg); font-weight: 500; }
+  nav { display: flex; gap: 20px; }
+</style>

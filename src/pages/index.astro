@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro'
+import PostList from '../components/PostList.astro'
+import { BIO, NOW, EXPERIENCE, PROJECTS, READING, GITHUB } from '../data/site'
+import { getPosts } from '../lib/posts'
+
+const posts = (await getPosts()).slice(0, 6)
+const books = READING.filter((item) => item.cover)
+---
+
+<Base>
+  <section class="intro">
+    <h1>Lachlan Webb</h1>
+    <div class="bio-toggle" role="tablist" aria-label="Bio length">
+      <span class="meta">Bio</span>
+      <button type="button" role="tab" aria-selected="true" data-bio="short">Short</button>
+      <button type="button" role="tab" aria-selected="false" data-bio="long">Long</button>
+    </div>
+    <div class="bio" data-variant="short">
+      {BIO.short.map((p) => <p set:html={p} />)}
+    </div>
+    <div class="bio" data-variant="long" hidden>
+      {BIO.long.map((p) => <p set:html={p} />)}
+    </div>
+    <p class="intro-link meta"><a href={GITHUB.href}>{GITHUB.label} ↗</a></p>
+  </section>
+
+  <section class="section">
+    <h2>Now</h2>
+    <ul class="bullets">
+      {NOW.map((n) => <li>{n}</li>)}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Writing <a href="/writing">all writing →</a></h2>
+    {posts.length ? <PostList posts={posts} /> : <p class="meta">Nothing yet.</p>}
+  </section>
+
+  <section class="section">
+    <h2>Experience <a href="/Lachlan-Webb-CV.pdf">cv (pdf) →</a></h2>
+    <ul class="rows">
+      {EXPERIENCE.map((e) => (
+        <li class="row">
+          <span>
+            <span class="row__title">{e.role}, {e.org}</span>
+            <span class="row__sub">{e.note}</span>
+          </span>
+          <span class="meta">{e.years}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Projects <a href="/projects">all projects →</a></h2>
+    <ul class="rows">
+      {PROJECTS.slice(0, 5).map((p) => (
+        <li class="project">
+          {p.href ? <a href={p.href}>{p.name}</a> : <span class="name">{p.name}</span>}
+          <p class="desc">{p.desc}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Bookshelf <a href="/reading">more →</a></h2>
+    <ul class="books">
+      {books.map((book) => (
+        <li>
+          <a href={book.href}>
+            <img src={book.cover} alt="" width="120" height="180" loading="lazy" />
+            <span>{book.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-bio]')
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)))
+      document.querySelectorAll<HTMLElement>('.bio').forEach((el) => {
+        el.hidden = el.dataset.variant !== btn.dataset.bio
+      })
+    }),
+  )
+</script>
+
+<style>
+  h1 { font-size: 34px; margin-bottom: 20px; }
+  .bio-toggle {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .bio-toggle .meta { margin-right: auto; }
+  .bio-toggle button {
+    font: 13px var(--sans);
+    color: var(--faint);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .bio-toggle button[aria-selected='true'] {
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .bio { font-size: 1.125rem; line-height: 1.65; }
+  .intro-link { margin-top: 16px; }
+  .project { padding: 11px 0; }
+  .books { display: flex; gap: 16px; list-style: none; padding: 0; }
+  .books li { flex: 1; max-width: 120px; min-width: 0; }
+  .books a { display: block; font-size: 15px; line-height: 1.35; }
+  .books img { width: 100%; aspect-ratio: 2 / 3; object-fit: contain; object-position: left bottom; margin-bottom: 8px; }
+  .name { font-weight: 500; }
+  .desc { color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 2px; }
+</style>
