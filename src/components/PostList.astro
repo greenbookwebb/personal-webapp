@@ -1,0 +1,19 @@
+---
+import { monthYear, type Post } from '../lib/posts'
+interface Props { posts: Post[] }
+const { posts } = Astro.props
+---
+
+<ul class="rows">
+  {posts.map((p) => (
+    <li>
+      <a class="row" href={`/writing/${p.id}/`}>
+        <span class="row__title">
+          {p.data.title}
+          {p.data.note && <span class="note">{p.data.note}</span>}
+        </span>
+        <span class="meta">{monthYear(p.data.date)}</span>
+      </a>
+    </li>
+  ))}
+</ul>

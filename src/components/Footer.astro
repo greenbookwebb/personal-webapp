@@ -1,0 +1,36 @@
+---
+import { ELSEWHERE, EMAIL } from '../data/site'
+const year = new Date().getFullYear()
+---
+
+<footer>
+  <nav>
+    <a href="#" class="email" data-user={EMAIL.user} data-domain={EMAIL.domain}>email</a>
+    {ELSEWHERE.map((l) => <a href={l.href}>{l.label.toLowerCase()}</a>)}
+  </nav>
+  <span>© {year}</span>
+</footer>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a.email').forEach((a) => {
+    a.href = `mailto:${a.dataset.user}@${a.dataset.domain}`
+  })
+</script>
+
+<style>
+  footer {
+    margin: 96px 0 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--faint);
+  }
+  nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  a { color: var(--muted); text-decoration: none; }
+  a:hover { color: var(--fg); }
+</style>

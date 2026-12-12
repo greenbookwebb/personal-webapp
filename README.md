@@ -1,27 +1,24 @@
-# Lachlan Webb — Portfolio
+# lachlanwebb.xyz
 
-Personal portfolio site for Lachlan Webb (Technical Product Manager). Built
-with React + Vite from the `personal.pen` design.
+Personal site and blog for Lachlan Webb. Built with [Astro](https://astro.build), deployed on Vercel.
 
 ## Develop
 
 ```bash
 npm install
-npm run dev      # local dev server with HMR
-npm run build    # production build → dist/
-npm run preview  # preview the production build
-npm run lint     # eslint
+npm run dev      # http://localhost:4321
+npm run build    # static build → dist/
+npm run preview
 ```
 
-## Structure
+## Editing
 
-- `src/App.jsx` — the whole site. Content lives in data arrays at the top
-  (`NAV`, `PILLS`, `EXPERIENCE`, `WORK`, `SKILLS`, …) — edit those to update copy.
-- `src/index.css` — design tokens (colours, fonts) as CSS custom properties.
-- `src/App.css` — all section styles + responsive breakpoints.
+- **Homepage copy, experience, projects, reading, links:** `src/data/site.ts`
+- **Blog posts:** add a Markdown file to `src/content/writing/`. Frontmatter:
+  - `title`, `description`, `date` (required)
+  - `note` — optional hand-drawn label shown next to the title, e.g. `start here`
+  - `draft: true` — shown in dev only
+- **Styles:** `src/styles/global.css` (colours, fonts, dark mode)
+- **CV:** replace `public/Lachlan-Webb-CV.pdf`
 
-## Deploy
-
-Hosted on Vercel via its GitHub integration: every push to `main` triggers a
-production deploy. Vercel auto-detects the Vite framework (build `npm run build`,
-output `dist/`) — no extra config needed.
+RSS is at `/rss.xml`; a sitemap is generated at build time.

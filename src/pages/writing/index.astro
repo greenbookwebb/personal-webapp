@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro'
+import { getPosts, dayMonth } from '../../lib/posts'
+
+const posts = await getPosts()
+const byYear = Object.entries(
+  posts.reduce<Record<string, typeof posts>>((acc, p) => {
+    const y = String(p.data.date.getUTCFullYear())
+    ;(acc[y] ??= []).push(p)
+    return acc
+  }, {}),
+).sort(([a], [b]) => Number(b) - Number(a))
+---
+
+<Base title="Writing" description="Notes and essays on product, DeFi and building with AI.">
+  <h1>Writing</h1>
+  <p class="lede">Notes on product, DeFi, infrastructure and building with AI. Short, mostly. <a href="/rss.xml">RSS</a></p>
+
+  {byYear.map(([year, list]) => (
+    <section class="year">
+      <h2 class="meta">{year}</h2>
+      <ul class="rows">
+        {list.map((p) => (
+          <li>
+            <a class="row" href={`/writing/${p.id}/`}>
+              <span>
+                <span class="row__title">
+                  {p.data.title}
+                  {p.data.note && <span class="note">{p.data.note}</span>}
+                  {p.data.draft && <span class="meta"> (draft)</span>}
+                </span>
+                <span class="row__sub">{p.data.description}</span>
+              </span>
+              <span class="meta">{dayMonth(p.data.date)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  h1 { font-size: 34px; margin-bottom: 12px; }
+  .lede { color: var(--muted); margin-bottom: 40px; }
+  .year { margin-top: 36px; }
+  .year h2 { font-weight: 400; margin-bottom: 8px; }
+</style>
